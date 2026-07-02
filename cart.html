@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart | Saapadu House</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav id="navbar" style="background-color: var(--dark); position: relative;">
+    <div class="logo"><span>🌿</span> Saapadu <span>House</span></div>
+    <a href="index.html" class="btn-secondary">Back to Menu</a>
+  </nav>
+
+  <section class="specialties" style="min-height: 80vh;">
+    <div class="section-title">
+      <h2>Your <span>Banana Leaf</span></h2>
+      <p>Review your order before we start cooking.</p>
+    </div>
+
+    <div id="cart-container" style="max-width: 600px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); text-align: left;">
+      </div>
+
+    <div style="max-width: 600px; margin: 20px auto; text-align: right;">
+      <h2 style="color: var(--maroon);">Total: ₹<span id="cart-total">0</span></h2>
+      <br>
+      <button class="btn-primary" onclick="clearCart()">Clear Cart</button>
+      <button onclick="placeOrder()" style="background: #2E5C31; color: white; border: none; padding: 12px 24px; border-radius: 4px; font-weight: bold; cursor: pointer;">Place Order</button>    
+    </div>
+  </section>
+
+  <script>
+    // 1. Get the cart from memory
+    let cart = JSON.parse(localStorage.getItem("saapaduCart")) || [];
+    
+    // 2. Get the HTML elements
+    let cartContainer = document.getElementById("cart-container");
+    let totalElement = document.getElementById("cart-total");
+
+    // 3. Function to place the order (UPDATED FOR MONGODB)
+    async function placeOrder() {
+      // First, check if the cart is empty
+      if (cart.length === 0) {
+        alert("Your leaf is empty! Please add some food first.");
+        return; 
+      }
+
+      // Calculate the final total to send to the database
+      let finalTotal = 0;
+      for (let i = 0; i < cart.length; i++) {
+        finalTotal += (cart[i].price * cart[i].quantity);
+      }
+
+      try {
+        // Send the data to our Node.js backend
+        const response = await fetch('http://localhost:3000/api/place-order', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            cartItems: cart,
+            totalCost: finalTotal
+          })
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+          // Show the success message WITH the new database order number
+          alert(`Your order is placed! 🌿\nOrder Number: ${data.orderNo}`);
+          
+          // Empty the cart automatically after they order
+          clearCart(); 
+        } else {
+          alert("Oops! Something went wrong with the kitchen. Try again.");
+        }
+        
+      } catch (error) {
+        console.error("Error:", error);
+        alert("Could not connect to the server. Is your Node.js backend running?");
+      }
+    }
+
+    // 4. Display the items
+    function displayCart() {
+      if (cart.length === 0) {
+        cartContainer.innerHTML = "<p style='text-align:center; color:#888;'>Your leaf is empty!</p>";
+        totalElement.innerText = "0";
+        return;
+      }
+
+      let html = "";
+      let totalBill = 0;
+
+      // Loop through every item in the cart
+      for (let i = 0; i < cart.length; i++) {
+        let itemTotal = cart[i].price * cart[i].quantity;
+        
+        html += `
+          <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding: 15px 0;">
+            <div style="display: flex; flex-direction: column;">
+              <strong style="font-size: 18px;">${cart[i].name}</strong>
+              <span style="font-size: 14px; color: #666;">₹${cart[i].price} x ${cart[i].quantity}</span>
+            </div>
+            <span style="color: var(--gold); font-weight: bold; font-size: 18px;">₹${itemTotal}</span>
+          </div>
+        `;
+        totalBill += itemTotal;
+      }
+
+      // Put the HTML into the page
+      cartContainer.innerHTML = html;
+      totalElement.innerText = totalBill;
+    }
+
+    // 5. Function to empty the cart
+    function clearCart() {
+      localStorage.removeItem("saapaduCart"); // Delete from memory
+      cart = []; // Empty the list
+      displayCart(); // Redraw the page
+    }
+
+    // Run this when the page opens
+    displayCart();
+  </script>
+
+</body>
+</html>

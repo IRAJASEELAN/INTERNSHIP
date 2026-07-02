@@ -1,0 +1,295 @@
+/* --- CSS VARIABLES (Tamil Nadu Color Palette) --- */
+:root {
+  --maroon: #8B1515;       /* Kumkum Red */
+  --gold: #D4AF37;         /* Temple Gold / Turmeric */
+  --green: #2E5C31;        /* Banana Leaf Green */
+  --dark: #1A1A1A;         /* Deep Black */
+  --light: #FDFBF7;        /* Off-White Rice Color */
+  
+  --font-head: 'Playfair Display', serif;
+  --font-body: 'Poppins', sans-serif;
+}
+
+/* --- BASIC RESET --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: var(--font-body);
+  background-color: var(--light);
+  color: var(--dark);
+  line-height: 1.6;
+}
+html { scroll-behavior: smooth; }
+
+/* --- NAVIGATION BAR --- */
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 20px 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+  transition: background 0.4s ease, padding 0.4s ease;
+}
+/* When scrolling, the JS will add this class to make the navbar solid */
+nav.scrolled {
+  background-color: var(--dark);
+  padding: 15px 50px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.logo {
+  font-family: var(--font-head);
+  font-size: 28px;
+  font-weight: 700;
+  color: white;
+}
+.logo span { color: var(--gold); }
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+}
+.nav-links a {
+  text-decoration: none;
+  color: white;
+  font-weight: 400;
+  transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--gold); }
+
+/* --- BUTTONS --- */
+.btn-primary, .btn-secondary {
+  text-decoration: none;
+  padding: 12px 28px;
+  border-radius: 4px;
+  font-weight: 600;
+  transition: 0.3s ease;
+  cursor: pointer;
+}
+.btn-primary {
+  background-color: var(--maroon);
+  color: white;
+  border: 2px solid var(--maroon);
+}
+.btn-primary:hover {
+  background-color: transparent;
+  color: var(--gold);
+  border-color: var(--gold);
+}
+.btn-secondary {
+  background-color: transparent;
+  color: white;
+  border: 2px solid white;
+}
+.btn-secondary:hover {
+  background-color: white;
+  color: var(--dark);
+}
+
+/* --- HERO SECTION (Full Screen Image) --- */
+.hero {
+  height: 100vh; /* 100% of viewport height */
+  background-image: url('https://images.unsplash.com/photo-1589301760014-d929f3979dbc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+/* Dark transparent overlay so the text is readable */
+.hero-overlay {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(10, 10, 10, 0.75);
+}
+.hero-content {
+  position: relative;
+  z-index: 1;
+  color: white;
+  max-width: 700px;
+  padding: 20px;
+}
+.hero-content h4 {
+  color: var(--gold);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.hero-content h1 {
+  font-family: var(--font-head);
+  font-size: 60px;
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+.hero-content h1 span { color: var(--gold); }
+.hero-content p {
+  font-size: 18px;
+  margin-bottom: 30px;
+  color: #ddd;
+}
+.hero-buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+}
+
+/* --- ABOUT SECTION --- */
+.about {
+  padding: 100px 50px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.about-text { flex: 1; }
+.about-text h2 {
+  font-family: var(--font-head);
+  font-size: 42px;
+  color: var(--maroon);
+  margin-bottom: 20px;
+}
+.about-text h2 span { color: var(--gold); }
+.about-text p {
+  margin-bottom: 20px;
+  color: #555;
+  font-size: 17px;
+}
+.about-image { flex: 1; }
+.about-image img {
+  width: 100%;
+  border-radius: 10px;
+  box-shadow: -15px 15px 0px var(--gold); /* Cool offset shadow */
+}
+
+/* --- MENU / SPECIALTIES SECTION --- */
+.specialties {
+  background-color: #F7F3EB;
+  padding: 100px 50px;
+  text-align: center;
+}
+.section-title h2 {
+  font-family: var(--font-head);
+  font-size: 40px;
+  color: var(--maroon);
+}
+.section-title span { color: var(--green); }
+.section-title p { margin-bottom: 50px; color: #666; }
+
+.menu-grid {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+  flex-wrap: wrap; /* Allows stacking on smaller screens */
+}
+.menu-card {
+  background: white;
+  padding: 40px 20px;
+  border-radius: 8px;
+  width: 300px;
+  border-top: 4px solid var(--maroon);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+.menu-card:hover {
+  transform: translateY(-10px); /* Lifts the card on hover */
+}
+.card-icon {
+  font-size: 50px;
+  margin-bottom: 15px;
+}
+.menu-card h3 {
+  font-family: var(--font-head);
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+.menu-card p {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 20px;
+  flex-grow: 1; /* Pushes the card bottom down evenly */
+}
+
+/* --- NEW: MENU CARD BUTTONS & CONTROLS --- */
+.card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+}
+
+.menu-card .price {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+/* Custom Add Button so it's visible on the white card */
+.menu-card .add-btn {
+  background-color: transparent;
+  color: var(--maroon);
+  border: 2px solid var(--maroon);
+  padding: 6px 20px;
+}
+.menu-card .add-btn:hover {
+  background-color: var(--maroon);
+  color: white;
+}
+
+/* Swiggy/Zomato style +/- Counter */
+.quantity-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #fff8f0; 
+  border: 1px solid var(--maroon);
+  border-radius: 4px;
+  padding: 4px 8px;
+  min-width: 90px;
+}
+
+.qty-btn {
+  background-color: transparent;
+  color: var(--maroon);
+  border: none;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 0 5px;
+}
+
+.qty-display {
+  font-weight: 600;
+  font-family: var(--font-body);
+  color: var(--dark);
+  min-width: 25px;
+  text-align: center;
+}
+
+/* --- FOOTER --- */
+footer {
+  background-color: var(--dark);
+  color: white;
+  text-align: center;
+  padding: 50px 20px;
+}
+footer h2 {
+  font-family: var(--font-head);
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+footer p { color: #aaa; font-size: 14px; margin-bottom: 5px; }
